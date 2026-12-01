@@ -4,6 +4,7 @@ import Quickshell.Io
 import qs.Common
 import qs.Modules.Plugins
 import qs.Widgets
+import qs.DCommon.Widgets
 
 PluginSettings {
     id: root
@@ -85,7 +86,7 @@ PluginSettings {
         width: parent.width
         implicitHeight: ifaceDropdown.implicitHeight
 
-        DankDropdown {
+        DDropdown {
             id: ifaceDropdown
             anchors.left: parent.left
             anchors.right: refreshBtn.left
@@ -117,7 +118,7 @@ PluginSettings {
             anchors.right: parent.right
             anchors.verticalCenter: parent.verticalCenter
 
-            DankIcon {
+            DIcon {
                 id: refreshIcon
                 name: "refresh"
                 color: Theme.surfaceText
