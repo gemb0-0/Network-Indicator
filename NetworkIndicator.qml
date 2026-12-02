@@ -6,6 +6,7 @@ import qs.Common
 import qs.Services
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 
 PluginComponent {
     id: root
@@ -717,7 +718,7 @@ PluginComponent {
             spacing: Theme.spacingS
 
             // ── Offline state: differentiate wifi_off vs disconnected ──
-            DankIcon {
+            DIcon {
                 visible: !root.interfaceFound
                 name: "android_wifi_3_bar_off"
                 size: root.iconSize + dims.offlineIconDelta
@@ -732,7 +733,7 @@ PluginComponent {
                 spacing: 2
                 anchors.verticalCenter: parent.verticalCenter
 
-                DankIcon {
+                DIcon {
                     name: "import_export"
                     size: root.iconSize
                     color: root.indicatorIconColor(root.totalSpeed, Theme.primary)
@@ -757,7 +758,7 @@ PluginComponent {
                 spacing: 2
                 anchors.verticalCenter: parent.verticalCenter
 
-                DankIcon {
+                DIcon {
                     name: "arrow_upward"
                     size: root.iconSize
                     color: root.indicatorIconColor(root.uploadSpeed, Theme.error)
@@ -782,7 +783,7 @@ PluginComponent {
                 spacing: 2
                 anchors.verticalCenter: parent.verticalCenter
 
-                DankIcon {
+                DIcon {
                     name: "arrow_downward"
                     size: root.iconSize
                     color: root.indicatorIconColor(root.downloadSpeed, Theme.primary)
@@ -809,7 +810,7 @@ PluginComponent {
             spacing: Theme.spacingS
 
             // ── Offline state: differentiate wifi_off vs disconnected ──
-            DankIcon {
+            DIcon {
                 visible: !root.interfaceFound
                 name: "android_wifi_3_bar_off"
                 size: root.iconSize + dims.offlineIconDelta
@@ -824,7 +825,7 @@ PluginComponent {
                 spacing: 2
                 anchors.horizontalCenter: parent.horizontalCenter
 
-                DankIcon {
+                DIcon {
                     name: "import_export"
                     size: root.iconSize
                     color: root.indicatorIconColor(root.totalSpeed, Theme.primary)
@@ -850,7 +851,7 @@ PluginComponent {
                 spacing: 2
                 anchors.horizontalCenter: parent.horizontalCenter
 
-                DankIcon {
+                DIcon {
                     name: "arrow_upward"
                     size: root.iconSize
                     color: root.indicatorIconColor(root.uploadSpeed, Theme.error)
@@ -875,7 +876,7 @@ PluginComponent {
                 spacing: 2
                 anchors.horizontalCenter: parent.horizontalCenter
 
-                DankIcon {
+                DIcon {
                     name: "arrow_downward"
                     size: root.iconSize
                     color: root.indicatorIconColor(root.downloadSpeed, Theme.primary)
@@ -960,7 +961,7 @@ PluginComponent {
                                 anchors.margins: Theme.spacingM
                                 spacing: Theme.spacingS
 
-                                DankIcon {
+                                DIcon {
                                     id: noInternetIcon
                                     name: root.connectivityState === "portal" ? "portal" : "android_wifi_3_bar_alert"
                                     size: Theme.iconSizeLarge
@@ -1012,7 +1013,7 @@ PluginComponent {
                                 anchors.margins: Theme.spacingM
                                 spacing: Theme.spacingS
 
-                                DankIcon {
+                                DIcon {
                                     id: offlineIcon
                                     name: root.offlineReason === "wifi_off" ? "wifi_off" : "signal_wifi_off"
                                     size: Theme.iconSizeLarge
@@ -1047,7 +1048,7 @@ PluginComponent {
                                     }
                                 }
 
-                                DankIcon {
+                                DIcon {
                                     id: chevronIcon
                                     name: "chevron_right"
                                     size: Theme.iconSizeSmall
@@ -1086,7 +1087,7 @@ PluginComponent {
                                     anchors.centerIn: parent
                                     spacing: 2
 
-                                    DankIcon {
+                                    DIcon {
                                         name: "download"
                                         size: Theme.iconSize
                                         color: Theme.primary
@@ -1114,7 +1115,7 @@ PluginComponent {
                                     anchors.centerIn: parent
                                     spacing: 2
 
-                                    DankIcon {
+                                    DIcon {
                                         name: "upload"
                                         size: Theme.iconSize
                                         color: Theme.error
@@ -1145,7 +1146,7 @@ PluginComponent {
                             anchors.margins: Theme.spacingM
                             spacing: Theme.spacingM
 
-                            DankIcon {
+                            DIcon {
                                 id: dataUsageIcon
                                 name: "data_usage"
                                 size: Theme.iconSize
@@ -1172,7 +1173,7 @@ PluginComponent {
                                 }
                             }
 
-                            DankIcon {
+                            DIcon {
                                 id: expandIcon
                                 name: "expand_more"
                                 size: Theme.iconSizeSmall
@@ -1297,8 +1298,8 @@ PluginComponent {
                         }
                     }
 
-                    // Scrollable daily entries (using DankListView for smooth scrolling)
-                    DankListView {
+                    // Scrollable daily entries (using DListView for smooth scrolling)
+                    DListView {
                         id: historyListView
                         anchors.top: filtersFlickable.bottom
                         anchors.topMargin: Theme.spacingM
