@@ -900,6 +900,7 @@ PluginComponent {
     // ── Popout with detailed network stats ──
     popoutContent: Component {
         PopoutComponent {
+            id: popoutRoot
             showCloseButton: false
 
             onVisibleChanged: {
@@ -913,6 +914,17 @@ PluginComponent {
             Item {
                 width: parent.width
                 implicitHeight: stickyTop.implicitHeight + (root.historyExpanded ? Theme.spacingM + historySection.height : 0)
+
+                // The DMS host animates the popout body toward implicitHeight and does not clip
+                // its far edge. Clip content to the height the host has drawn so far, so nothing
+                // spills past the frame while it grows.
+                Item {
+                    id: popoutViewport
+                    width: parent.width
+                    height: popoutRoot.parentPopout && popoutRoot.parentPopout.renderedAlignedHeight > 0
+                        ? Math.min(parent.height, Math.max(0, popoutRoot.parentPopout.renderedAlignedHeight - PopoutMetrics.contentPadding * 2))
+                        : parent.height
+                    clip: true
 
                 // ── Sticky top section (does not scroll) ──
                 Column {
@@ -1222,10 +1234,8 @@ PluginComponent {
                     opacity: root.historyExpanded ? 1.0 : 0.0
                     clip: true
 
-                    Behavior on height {
-                        NumberAnimation { duration: 150; easing.type: Easing.OutCubic }
-                    }
-
+                    // No height Behavior here: each animated step would resize the popout
+                    // surface and restart the host's body glide. The host animates the resize.
                     Behavior on opacity {
                         NumberAnimation { duration: 150; easing.type: Easing.OutCubic }
                     }
@@ -1447,6 +1457,7 @@ PluginComponent {
                         }
                     }
                 } // end historySection
+                } // end popoutViewport
             }
         }
     }
